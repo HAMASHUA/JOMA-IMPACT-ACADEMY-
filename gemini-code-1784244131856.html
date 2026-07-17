@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JOMA Impact Academy - Formation Approfondie</title>
+    <style>
+        :root {
+            --primary: #10B981;
+            --primary-hover: #059669;
+            --dark: #111827;
+            --light: #f4f7f6;
+            --gray: #64748B;
+            --card-bg: #FFFFFF;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        header {
+            background-color: var(--dark);
+            color: #fff;
+            padding: 20px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: var(--primary);
+        }
+
+        .header-controls {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .lang-btn {
+            background: #374151;
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .lang-btn:hover {
+            background: #4b5563;
+        }
+
+        .pub-zone-top, .pub-zone-bottom {
+            background-color: #e5e7eb;
+            border: 2px dashed #9ca3af;
+            text-align: center;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 90%;
+            border-radius: 8px;
+            color: #4b5563;
+            font-weight: bold;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #1f2937 0%, #111827 100%);
+            color: white;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero h1 {
+            font-size: 40px;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 700px;
+            margin: 0 auto 30px auto;
+            color: #9ca3af;
+        }
+
+        .btn-main {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .courses-section {
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .courses-section h2 {
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: var(--dark);
+        }
+
+        .grid-courses {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 15px;
+            color: var(--dark);
+        }
+
+        .card p {
+            color: #4b5563;
+            font-size: 15px;
+            margin-bottom: 20px;
+        }
+
+        .btn-card {
+            display: inline-block;
+            color: var(--primary);
+            text-decoration: none;
+            font-weight: bold;
+            border: 2px solid var(--primary);
+            padding: 8px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: 0.3s;
+            background: none;
+        }
+
+        .btn-card:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .auth-container {
+            max-width: 400px;
+            margin: 40px auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            text-align: center;
+        }
+
+        .auth-container h2 {
+            margin-bottom: 20px;
+            font-size: 24px;
+            color: var(--dark);
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+            text-align: left;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #4b5563;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #CBD5E1;
+            border-radius: 6px;
+        }
+
+        .auth-btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 12px;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 10px;
+            transition: 0.3s;
+        }
+
+        .auth-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .switch-auth-mode {
+            margin-top: 15px;
+            color: var(--gray);
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: underline;
+        }
+
+        .dashboard {
+            background: #1e293b;
+            color: white;
+            padding: 15px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .coin-badge {
+            background: #F59E0B;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .course-menu {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            padding: 20px;
+            background: #e2e8f0;
+            overflow-x: auto;
+        }
+
+        .menu-btn {
+            background-color: var(--dark);
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            font-size: 14px;
+            font-weight: bold;
+            border-radius: 6px;
+            cursor: pointer;
+            white-space: nowrap;
+            transition: 0.3s;
+        }
+
+        .menu-btn:hover, .menu-btn.active {
+            background-color: var(--primary);
+        }
+
+        .content-container {
+            max-width: 900px;
+            margin: 0 auto 40px;
+            padding: 20px;
+        }
+
+        .course-section {
+            display: none;
+            background: var(--card-bg);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .course-section.active {
+            display: block;
+        }
+
+        .course-section h2 {
+            font-size: 28px;
+            margin-bottom: 25px;
+            border-left: 6px solid var(--primary);
+            padding-left: 15px;
+            text-align: left;
+            color: var(--dark);
+        }
+
+        .course-section h3 {
+            margin: 25px 0 10px;
+            font-size: 20px;
+            text-align: left;
+            color: #1e293b;
+        }
+
+        .course-section p {
+            margin-bottom: 15px;
+            color: #475569;
+            text-align: left;
+            font-size: 16px;
+            line-height: 1.7;
+        }
+
+        .example-box {
+            background-color: #F0FDF4;
+            border-left: 4px solid var(--primary);
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 4px;
+            text-align: left;
+        }
+
+        .course-section ul, .course-section ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+            text-align: left;
+            color: #475569;
+        }
+
+        .course-section li {
+            margin-bottom: 8px;
+        }
+
+        .qcm-box {
+            background: #F8FAFC;
+            border: 1px solid #E2E8F0;
+            padding: 30px;
+            border-radius: 12px;
+            margin-top: 40px;
+            text-align: left;
+        }
+
+        .qcm-box h3 {
+            border-bottom: 2px solid #E2E8F0;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+
+        .question-block {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #E2E8F0;
+        }
+
+        .question-block:last-child {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-weight: bold;
+            margin-bottom: 12px;
+            font-size: 16px;
+        }
+
+        .options-list {
+            display: grid;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: white;
+            border: 1px solid #CBD5E1;
+            padding: 12px;
+            text-align: left;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 15px;
+            transition: 0.2s;
+        }
+
+        .option-btn:hover {
+            border-color: var(--primary);
+            background-color: #F0FDF4;
+        }
+
+        .feedback-text {
+            margin-top: 8px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .whatsapp-section {
+            text-align: center;
+            margin-top: 40px;
+            padding: 35px;
+            background: #DCF8C6;
+            border-radius: 12px;
+        }
+
+        .whatsapp-btn {
+            background-color: #25D366;
+            color: white;
+            padding: 12px 24px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+            transition: 0.3s;
+            margin-top: 15px;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #1ebd59;
+        }
+
+        footer {
+            background-color: var(--dark);
+            color: #94A3B8;
+            text-align: center;
+            padding: 20px;
+            margin-top: 40px;
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="logo">JOMA <span>Impact</span></div>
+        <div class="header-controls">
+            <button class="lang-btn" onclick="toggleLanguage()">EN / FR</button>
+            <button class="lang-btn" style="background:#EF4444; display:none;" onclick="logout()" id="logout-btn">Se déconnecter</button>
+        </div>
+    </header>
+
+    <div class="pub-zone-top">
+        <p>Espace Publicitaire Partenaire</p>
+        <small>Adsterra / Google AdSense Banner Zone</small>
+    </div>
+
+    <div id="welcome-hero">
+        <section class="hero">
+            <h1 class="trans" data-fr="Bâtissez votre avenir financier grâce au Savoir" data-en="Build your financial future through Knowledge">Bâtissez votre avenir financier grâce au Savoir</h1>
+            <p class="trans" data-fr="Maîtrisez la Blockchain, les Cryptomonnaies, l'Actionnariat et le Développement Personnel grâce à nos cours académiques ultra-approfondis." data-en="Master Blockchain, Cryptocurrencies, Stock Ownership, and Personal Development through our ultra-deep academic courses.">Maîtrisez la Blockchain, les Cryptomonnaies, l'Actionnariat et le Développement Personnel grâce à nos cours académiques ultra-approfondis.</p>
+            <a href="#formations" class="btn-main trans" data-fr="Explorer le Programme Académique" data-en="Explore the Academic Program">Explorer le Programme Académique</a>
+        </section>
+
+        <section id="formations" class="courses-section">
+            <h2 class="trans" data-fr="Programmes d'Études Approfondis" data-en="Deep Study Programs">Programmes d'Études Approfondis</h2>
+            <div class="grid-courses">
+                
+                <div class="card">
+                    <div class="icon">🌐</div>
+                    <h3 class="trans" data-fr="1. Technologie Blockchain" data-en="1. Blockchain Technology">1. Technologie Blockchain</h3>
+                    <p class="trans" data-fr="De la cryptographie de base aux mécanismes de consensus complexes (PoW, PoS) et à la structure interne des blocs." data-en="From basic cryptography to complex consensus mechanisms (PoW, PoS) and internal block structure.">De la cryptographie de base aux mécanismes de consensus complexes (PoW, PoS) et à la structure interne des blocs.</p>
+                    <a href="#auth-screen" class="btn-card trans" data-fr="Commencer l'Étude" data-en="Start Study">Commencer l'Étude</a>
+                </div>
+
+                <div class="card">
+                    <div class="icon">🪙</div>
+                    <h3 class="trans" data-fr="2. Cryptomonnaies & Web3" data-en="2. Cryptocurrencies & Web3">2. Cryptomonnaies & Web3</h3>
+                    <p class="trans" data-fr="Analyse de la tokenomics, de la finance décentralisée (DeFi), de la gestion des smart contracts et des structures d'oracles." data-en="Analysis of tokenomics, decentralized finance (DeFi), smart contract management, and oracle frameworks.">Analyse de la tokenomics, de la finance décentralisée (DeFi), de la gestion des smart contracts et des structures d'oracles.</p>
+                    <a href="#auth-screen" class="btn-card trans" data-fr="Commencer l'Étude" data-en="Start Study">Commencer l'Étude</a>
+                </div>
+
+                <div class="card">
+                    <div class="icon">📈</div>
+                    <h3 class="trans" data-fr="3. Actionnariat & Finance" data-en="3. Stock Ownership & Finance">3. Actionnariat & Finance</h3>
+                    <p class="trans" data-fr="Analyse fondamentale d'entreprise, marchés boursiers mondiaux, gestion de portefeuille et mécanismes de l'intérêt composé." data-en="Fundamental company analysis, global stock markets, portfolio management, and compound interest mechanics.">Analyse fondamentale d'entreprise, marchés boursiers mondiaux, gestion de portefeuille et mécanismes de l'intérêt composé.</p>
+                    <a href="#auth-screen" class="btn-card trans" data-fr="Commencer l'Étude" data-en="Start Study">Commencer l'Étude</a>
+                </div>
+
+            </div>
+        </section>
+    </div>
+
+    <div id="auth-screen" class="auth-container">
+        <h2 id="auth-title">Créer un compte étudiant</h2>
+        <div class="input-group">
+            <label id="label-email">Adresse Email</label>
+            <input type="email" id="auth-email" placeholder="exemple@mail.com">
+        </div>
+        <div class="input-group">
+            <label id="label-pass">Mot de passe</label>
+            <input type="password" id="auth-password" placeholder="••••••••">
+        </div>
+        <button class="auth-btn" id="auth-action-btn" onclick="handleAuth()">S'inscrire</button>
+        <p class="switch-auth-mode" id="auth-switch" onclick="switchAuthMode()">Déjà un compte ? Se connecter</p>
+    </div>
+
+    <div id="app-dashboard" class="dashboard" style="display:none;">
+        <div>
+            <span id="welcome-msg">Espace Étudiant de,</span> <strong id="user-display"></strong>
+        </div>
+        <div class="coin-badge">
+            🪙 <span id="coin-count">0</span> JOMA Coins
+        </div>
+    </div>
+
+    <!-- Interface d'apprentissage -->
+    <div id="app-content" style="display:none;">
+        <div class="course-menu">
+            <button class="menu-btn active" id="btn-tab1" onclick="switchCourse('blockchain', this)">1. Technologie Blockchain</button>
+            <button class="menu-btn" id="btn-tab2" onclick="switchCourse('crypto', this)">2. Cryptos & Web3</button>
+            <button class="menu-btn" id="btn-tab3" onclick="switchCourse('actionnariat', this)">3. Actionnariat & Bourse</button>
+            <button class="menu-btn" id="btn-tab4" onclick="switchCourse('dev-perso', this)">4. Psychologie & Succès</button>
+        </div>
+
+        <div class="content-container">
+            
+            <!-- MODULE 1 : BLOCKCHAIN (PROFOND) -->
+            <div id="blockchain" class="course-section active">
+                <h2 class="trans" data-fr="Module 1 : Cryptographie, Structure et Consensus de la Blockchain" data-en="Module 1: Cryptography, Structure, and Consensus of Blockchain">Module 1 : Cryptographie, Structure et Consensus de la Blockchain</h2>
+                
+                <h3>1. L'origine de la confiance décentralisée</h3>
+                <p class="trans" 
+                   data-fr="La blockchain n'est pas seulement une base de données. C'est une architecture combinant la cryptographie asymétrique, les réseaux de pair-à-pair (P2P) et la théorie des jeux. Elle élimine le besoin de tiers de confiance (banques, notaires, États) pour valider et enregistrer un transfert de valeur." 
+                   data-en="Blockchain is not just a database. It is an architecture combining asymmetric cryptography, peer-to-peer (P2P) networks, and game theory. It eliminates the need for trusted third parties (banks, notaries, governments) to validate and record value transfers.">
+                   La blockchain n'est pas seulement une base de données. C'est une architecture combinant la cryptographie asymétrique, les réseaux de pair-à-pair (P2P) et la théorie des jeux. Elle élimine le besoin de tiers de confiance (banques, notaires, États) pour valider et enregistrer un transfert de valeur.
+                </p>
+
+                <h3>2. Cryptographie asymétrique & Fonctions de Hachage</h3>
+                <p class="trans"
+                   data-fr="Chaque utilisateur possède une paire de clés : une clé publique (comparable à un RIB) et une clé privée (comparable à votre signature secrète). Les transactions sont sécurisées grâce à des fonctions de hachage comme le SHA-256. Un hachage convertit n'importe quelle donnée en une chaîne de caractères de longueur fixe. Cette fonction est à sens unique : il est mathématiquement impossible de retrouver la donnée d'origine à partir du hachage."
+                   data-en="Each user has a key pair: a public key (comparable to a bank account number) and a private key (your secret signature). Transactions are secured using hash functions such as SHA-256. A hash converts any data into a fixed-length string of characters. This function is one-way: it is mathematically impossible to reconstruct the original data from the hash.">
+                   Chaque utilisateur possède une paire de clés : une clé publique (comparable à un RIB) et une clé privée (comparable à votre signature secrète). Les transactions sont sécurisées grâce à des fonctions de hachage comme le SHA-256. Un hachage convertit n'importe quelle donnée en une chaîne de caractères de longueur fixe. Cette fonction est à sens unique : il est mathématiquement impossible de retrouver la donnée d'origine à partir du hachage.
+                </p>
+
+                <div class="example-box">
+                    <strong class="trans" data-fr="Structure d'un bloc :" data-en="Structure of a block:">Structure d'un bloc :</strong>
+                    <p class="trans"
+                       data-fr="Chaque bloc contient : 1) Les transactions validées. 2) L'empreinte cryptographique (hash) du bloc précédent (ce qui lie les blocs entre eux). 3) Un nombre aléatoire appelé 'Nonce'."
+                       data-en="Each block contains: 1) Validated transactions. 2) The cryptographic hash of the previous block (linking them together). 3) A random number called 'Nonce'.">
+                       Chaque bloc contient : 1) Les transactions validées. 2) L'empreinte cryptographique (hash) du bloc précédent (ce qui lie les blocs entre eux). 3) Un nombre aléatoire appelé 'Nonce'.
+                    </p>
+                </div>
+
+                <h3>3. Les mécanismes de consensus</h3>
+                <ul>
+                    <li><strong>Proof of Work (PoW - Preuve de Travail) :</strong> Utilisé par Bitcoin. Les mineurs rivalisent de puissance de calcul pour résoudre un problème mathématique complexe (trouver un hash commençant par un certain nombre de zéros). Ce processus consomme de l'énergie pour garantir la sécurité.</li>
+                    <li><strong>Proof of Stake (PoS - Preuve d'Enjeu) :</strong> Utilisé par Ethereum. Les validateurs bloquent (stakent) leurs propres jetons pour obtenir le droit de valider les blocs. Si un validateur tente de tricher, ses jetons stakés sont confisqués (slashing).</li>
+                </ul>
+
+                <!-- QCM MODULE 1 : 5 QUESTIONS -->
+                <div class="qcm-box">
+                    <h3 class="trans" data-fr="Examen de Validation : Module 1" data-en="Validation Exam: Module 1">Examen de Validation : Module 1</h3>
+                    
+                    <!-- Q1 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="1. Quelle fonction mathématique garantit l'immutabilité à sens unique des données dans un bloc ?" data-en="1. Which mathematical function guarantees the one-way immutability of data in a block?">1. Quelle fonction mathématique garantit l'immutabilité à sens unique des données dans un bloc ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm1-q1')">La clé publique</button>
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm1-q1')">La fonction de hachage (ex: SHA-256)</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm1-q1')">Le réseau P2P</button>
+                        </div>
+                        <p id="m1-q1" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="2. Dans la Preuve de Travail (PoW), quel élément spécifique les mineurs cherchent-ils à ajuster pour trouver un hash valide ?" data-en="2. In Proof of Work (PoW), what specific element do miners seek to adjust to find a valid hash?">2. Dans la Preuve de Travail (PoW), quel élément spécifique les mineurs cherchent-ils à ajuster pour trouver un hash valide ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm1-q2')">Le Nonce</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm1-q2')">L'adresse du créateur du bloc</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm1-q2')">La liste complète des clés publiques</button>
+                        </div>
+                        <p id="m1-q2" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="3. Que se passe-t-il si un validateur tente d'enregistrer de fausses transactions dans un consensus de Proof of Stake (PoS) ?" data-en="3. What happens if a validator attempts to record fraudulent transactions in a Proof of Stake (PoS) consensus?">3. Que se passe-t-il si un validateur tente d'enregistrer de fausses transactions dans un consensus de Proof of Stake (PoS) ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm1-q3')">Rien, le réseau accepte la transaction</button>
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm1-q3')">Une pénalité financière détruit une partie de sa mise (Slashing)</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm1-q3')">Il gagne plus de jetons</button>
+                        </div>
+                        <p id="m1-q3" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="4. Quel type de clé sert à signer numériquement une transaction pour prouver que vous en êtes l'auteur ?" data-en="4. Which type of key is used to digitally sign a transaction to prove you are the author?">4. Quel type de clé sert à signer numériquement une transaction pour prouver que vous en êtes l'auteur ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm1-q4')">La clé publique</button>
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm1-q4')">La clé privée</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm1-q4')">Le hash précédent</button>
+                        </div>
+                        <p id="m1-q4" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="5. Quelle est l'utilité du 'hash précédent' stocké dans un bloc ?" data-en="5. What is the utility of the 'previous hash' stored within a block?">5. Quelle est l'utilité du 'hash précédent' stocké dans un bloc ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm1-q5')">Lier chronologiquement le bloc au précédent pour rendre toute modification rétroactive impossible</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm1-q5')">Accélérer la connexion internet des validateurs</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm1-q5')">Réduire les frais de transaction</button>
+                        </div>
+                        <p id="m1-q5" class="feedback-text"></p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MODULE 2 : CRYPTOMONNAIES & WEB3 (PROFOND) -->
+            <div id="crypto" class="course-section">
+                <h2 class="trans" data-fr="Module 2 : Tokenomics, Smart Contracts et Écosystème Web3" data-en="Module 2: Tokenomics, Smart Contracts, and Web3 Ecosystem">Module 2 : Tokenomics, Smart Contracts et Écosystème Web3</h2>
+                
+                <h3>1. Tokenomics : L'économie des jetons</h3>
+                <p class="trans"
+                   data-fr="La tokenomics étudie les règles d'émission, de distribution, d'utilité et de destruction d'un crypto-actif. Un projet solide doit équilibrer l'offre et la demande pour éviter une dépréciation rapide."
+                   data-en="Tokenomics studies the rules governing the supply, distribution, utility, and destruction of a crypto-asset. A solid project must balance supply and demand to prevent rapid depreciation.">
+                   La tokenomics étudie les règles d'émission, de distribution, d'utilité et de destruction d'un crypto-actif. Un projet solide doit équilibrer l'offre et la demande pour éviter une dépréciation rapide.
+                </p>
+                <ul>
+                    <li><strong>Offre maximale (Max Supply) :</strong> Limite absolue de jetons qui existeront (ex: 21 millions pour Bitcoin).</li>
+                    <li><strong>Mécanisme déflationniste (Burn) :</strong> Destruction permanente de jetons pour réduire l'offre et soutenir la valeur (ex: le 'gas burn' d'Ethereum).</li>
+                </ul>
+
+                <h3>2. Smart Contracts & Turing-Complitude</h3>
+                <p class="trans"
+                   data-fr="Introduits par Ethereum, les contrats intelligents (smart contracts) sont des programmes autonomes stockés sur la blockchain. Ils s'exécutent automatiquement lorsque des conditions prédéfinies sont remplies ('Si X se produit, alors exécuter Y'). Ils éliminent l'intervention humaine."
+                   data-en="Introduced by Ethereum, smart contracts are self-executing programs stored on the blockchain. They execute automatically when predefined conditions are met ('If X happens, then execute Y'). They eliminate human intervention.">
+                   Introduits par Ethereum, les contrats intelligents (smart contracts) sont des programmes autonomes stockés sur la blockchain. Ils s'exécutent automatiquement lorsque des conditions prédéfinies sont remplies ('Si X se produit, alors exécuter Y'). Ils éliminent l'intervention humaine.
+                </p>
+
+                <h3>3. DeFi (Finance Décentralisée) & Oracles</h3>
+                <p class="trans"
+                   data-fr="La DeFi réplique les services financiers traditionnels (prêts, emprunts, échanges) de manière décentralisée via des Pools de Liquidité et des AMM (Automated Market Makers). Les protocoles DeFi utilisent des oracles (comme Chainlink) pour importer des données du monde réel (comme le prix d'une action ou la météo) vers la blockchain de manière sécurisée."
+                   data-en="DeFi replicates traditional financial services (lending, borrowing, trading) in a decentralized manner via Liquidity Pools and AMMs (Automated Market Makers). DeFi protocols use oracles (like Chainlink) to securely import real-world data (such as stock prices or weather) onto the blockchain.">
+                   La DeFi réplique les services financiers traditionnels (prêts, emprunts, échanges) de manière décentralisée via des Pools de Liquidité et des AMM (Automated Market Makers). Les protocoles DeFi utilisent des oracles (comme Chainlink) pour importer des données du monde réel (comme le prix d'une action ou la météo) vers la blockchain de manière sécurisée.
+                </p>
+
+                <!-- QCM MODULE 2 : 5 QUESTIONS -->
+                <div class="qcm-box">
+                    <h3 class="trans" data-fr="Examen de Validation : Module 2" data-en="Validation Exam: Module 2">Examen de Validation : Module 2</h3>
+                    
+                    <!-- Q1 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="1. Quel terme désigne la destruction définitive de jetons pour raréfier l'offre en circulation ?" data-en="1. Which term describes the permanent destruction of tokens to make the circulating supply scarcer?">1. Quel terme désigne la destruction définitive de jetons pour raréfier l'offre en circulation ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm2-q1')">Le Staking</button>
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm2-q1')">Le Burn</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm2-q1')">Le Minting</button>
+                        </div>
+                        <p id="m2-q1" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="2. Qu'est-ce qu'un Smart Contract ?" data-en="2. What is a Smart Contract?">2. Qu'est-ce qu'un Smart Contract ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm2-q2')">Un programme informatique autonome qui s'exécute automatiquement selon des conditions strictes</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm2-q2')">Un contrat papier numérisé sous format PDF</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm2-q2')">Un algorithme d'intelligence artificielle qui écrit des textes de loi</button>
+                        </div>
+                        <p id="m2-q2" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="3. Quel rôle joue un 'Oracle' dans l'écosystème blockchain ?" data-en="3. What role does an 'Oracle' play in the blockchain ecosystem?">3. Quel rôle joue un 'Oracle' dans l'écosystème blockchain ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm2-q3')">Il prédit les prix futurs des cryptomonnaies</button>
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm2-q3')">Il connecte et transmet de manière sécurisée des données externes vers la blockchain</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm2-q3')">Il sert à valider les blocs de la blockchain Bitcoin</button>
+                        </div>
+                        <p id="m2-q3" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="4. Qu'est-ce qu'un Pool de Liquidité dans la DeFi ?" data-en="4. What is a Liquidity Pool in DeFi?">4. Qu'est-ce qu'un Pool de Liquidité dans la DeFi ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm2-q4')">Une réserve de jetons bloqués dans un smart contract pour faciliter les échanges décentralisés</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm2-q4')">Une banque de stockage physique d'or</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm2-q4')">Un groupe d'investisseurs privés qui contrôlent le marché</button>
+                        </div>
+                        <p id="m2-q4" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="5. Quelle est l'offre totale maximale absolue de Bitcoin ?" data-en="5. What is the absolute maximum total supply of Bitcoin?">5. Quelle est l'offre totale maximale absolue de Bitcoin ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm2-q5')">100 millions</button>
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm2-q5')">21 millions</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm2-q5')">Illimitée</button>
+                        </div>
+                        <p id="m2-q5" class="feedback-text"></p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MODULE 3 : ACTIONNARIAT & BOURSE (PROFOND) -->
+            <div id="actionnariat" class="course-section">
+                <h2 class="trans" data-fr="Module 3 : Marchés Financiers, Analyse Fondamentale et Gestion de Patrimoine" data-en="Module 3: Financial Markets, Fundamental Analysis, and Asset Management">Module 3 : Marchés Financiers, Analyse Fondamentale et Gestion de Patrimoine</h2>
+                
+                <h3>1. Comprendre l'Actionnariat Réel</h3>
+                <p class="trans"
+                   data-fr="Acheter une action à la bourse (comme Wall Street ou la BRVM) signifie devenir co-propriétaire d'une entreprise réelle. L'actionnaire possède une fraction des actifs et des bénéfices futurs de l'entreprise. L'investissement en actions offre deux sources de rendement : l'appréciation du capital (hausse du prix de l'action) et les dividendes (distribution périodique des bénéfices aux actionnaires)."
+                   data-en="Buying a share on a stock exchange (such as Wall Street or BRVM) means becoming a co-owner of a real business. The shareholder owns a fraction of the company's assets and future profits. Stock investing provides two sources of return: capital appreciation (increase in stock price) and dividends (periodic distribution of profits to shareholders).">
+                   Acheter une action à la bourse (comme Wall Street ou la BRVM) signifie devenir co-propriétaire d'une entreprise réelle. L'actionnaire possède une fraction des actifs et des bénéfices futurs de l'entreprise. L'investissement en actions offre deux sources de rendement : l'appréciation du capital (hausse du prix de l'action) et les dividendes (distribution périodique des bénéfices aux actionnaires).
+                </p>
+
+                <h3>2. Analyse Fondamentale vs. Analyse Technique</h3>
+                <p class="trans"
+                   data-fr="Pour sélectionner des actions à fort potentiel, deux approches s'opposent :"
+                   data-en="To select high-potential stocks, two main approaches are used:">
+                   Pour sélectionner des actions à fort potentiel, deux approches s'opposent :
+                </p>
+                <ul>
+                    <li><strong>Analyse Fondamentale :</strong> Étude de la santé financière d'une entreprise (bilan, compte de résultat, dettes, croissance du chiffre d'affaires, marge nette, ratios comme le PER - Price Earnings Ratio). C'est la méthode privilégiée pour l'investissement à long terme (Value Investing).</li>
+                    <li><strong>Analyse Technique :</strong> Étude historique des mouvements de prix et des volumes sur des graphiques pour prédire les variations à court terme (Trading).</li>
+                </ul>
+
+                <div class="example-box">
+                    <strong class="trans" data-fr="Le Pouvoir des Intérêts Composés :" data-en="The Power of Compound Interest:">Le Pouvoir des Intérêts Composés :</strong>
+                    <p class="trans"
+                       data-fr="Décrit par Albert Einstein comme la huitième merveille du monde. Vos intérêts génèrent à leur tour des intérêts. À long terme, l'effet boule de neige transforme de petits versements réguliers en un patrimoine colossal."
+                       data-en="Described by Albert Einstein as the eighth wonder of the world. Your interest earns interest over time. In the long run, this snowball effect transforms small, regular contributions into massive wealth.">
+                       Décrit par Albert Einstein comme la huitième merveille du monde. Vos intérêts génèrent à leur tour des intérêts. À long terme, l'effet boule de neige transforme de petits versements réguliers en un patrimoine colossal.
+                    </p>
+                </div>
+
+                <!-- QCM MODULE 3 : 5 QUESTIONS -->
+                <div class="qcm-box">
+                    <h3 class="trans" data-fr="Examen de Validation : Module 3" data-en="Validation Exam: Module 3">Examen de Validation : Module 3</h3>
+                    
+                    <!-- Q1 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="1. Que représente concrètement la possession d'une action ?" data-en="1. What does owning a share of stock concretely represent?">1. Que représente concrètement la possession d'une action ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm3-q1')">Un contrat de prêt remboursable avec un taux d'intérêt garanti</button>
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm3-q1')">Un titre de propriété d'une fraction d'une entreprise réelle</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm3-q1')">Une taxe perçue par l'État sur l'activité financière</button>
+                        </div>
+                        <p id="m3-q1" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="2. Quelle analyse se concentre sur les états financiers, la rentabilité et le niveau de dette d'une entreprise ?" data-en="2. Which analysis focuses on a company's financial statements, profitability, and debt levels?">2. Quelle analyse se concentre sur les états financiers, la rentabilité et le niveau de dette d'une entreprise ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm3-q2')">L'analyse technique graphique</button>
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm3-q2')">L'analyse fondamentale</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm3-q2')">La spéculation journalière</button>
+                        </div>
+                        <p id="m3-q2" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="3. Quel ratio indique le nombre de fois que le bénéfice net est inclus dans le cours de l'action (évaluation de la cherté) ?" data-en="3. Which ratio indicates the multiple of net earnings included in the share price (evaluating overvaluation)?">3. Quel ratio indique le nombre de fois que le bénéfice net est inclus dans le cours de l'action (évaluation de la cherté) ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm3-q3')">Le PER (Price Earnings Ratio)</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm3-q3')">Le taux de marge d'exploitation</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm3-q3')">L'indice de volatilité (VIX)</button>
+                        </div>
+                        <p id="m3-q3" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="4. Quel est le principe fondamental des 'Intérêts Composés' ?" data-en="4. What is the fundamental principle of 'Compound Interest'?">4. Quel est le principe fondamental des 'Intérêts Composés' ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm3-q4')">Les intérêts accumulés sont reversés intégralement à l'État</button>
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm3-q4')">Les intérêts générés s'ajoutent au capital initial pour générer à leur tour de nouveaux intérêts</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm3-q4')">Un système d'intérêts fixes calculés uniquement sur le versement initial</button>
+                        </div>
+                        <p id="m3-q4" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="5. Quelle est la différence majeure entre une action et une obligation ?" data-en="5. What is the major difference between a stock and a bond?">5. Quelle est la différence majeure entre une action et une obligation ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm3-q5')">L'action est une part de propriété, tandis que l'obligation est une créance (un prêt accordé avec intérêt)</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm3-q5')">L'obligation est toujours plus risquée qu'une action</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm3-q5')">Il n'y a aucune différence, ce sont des synonymes</button>
+                        </div>
+                        <p id="m3-q5" class="feedback-text"></p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- MODULE 4 : DÉVELOPPEMENT PERSONNEL / STRATÉGIE (PROFOND) -->
+            <div id="dev-perso" class="course-section">
+                <h2 class="trans" data-fr="Module 4 : Psychologie de l'Investisseur, Discipline et Biais Cognitifs" data-en="Module 4: Investor Psychology, Discipline, and Cognitive Biases">Module 4 : Psychologie de l'Investisseur, Discipline et Biais Cognitifs</h2>
+                
+                <h3>1. La psychologie des marchés (Finance Comportementale)</h3>
+                <p class="trans"
+                   data-fr="La réussite financière ne dépend pas uniquement de vos connaissances mathématiques, mais surtout de votre maîtrise émotionnelle. La majorité des investisseurs particuliers perdent de l'argent car ils agissent sous l'effet de deux émotions primaires : l'Avarice (Greed) qui pousse à acheter au plus haut par peur de rater une opportunité, et la Peur (Fear) qui pousse à vendre à perte pendant les paniques du marché."
+                   data-en="Financial success depends not just on mathematical knowledge, but on emotional control. The majority of retail investors lose money because they act under the influence of two primary emotions: Greed, which drives buying at peak prices, and Fear, which triggers selling at a loss during market panics.">
+                   La réussite financière ne dépend pas uniquement de vos connaissances mathématiques, mais surtout de votre maîtrise émotionnelle. La majorité des investisseurs particuliers perdent de l'argent car ils agissent sous l'effet de deux émotions primaires : l'Avarice (Greed) qui pousse à acheter au plus haut par peur de rater une opportunité, et la Peur (Fear) qui pousse à vendre à perte pendant les paniques du marché.
+                </p>
+
+                <h3>2. Identifier et surmonter les biais cognitifs</h3>
+                <ul>
+                    <li><strong>Biais de Récence :</strong> Tendance à croire que la tendance actuelle du marché (qu'elle soit haussière ou baissière) se poursuivra indéfiniment.</li>
+                    <li><strong>Aversion à la Perte :</strong> Selon la psychologie comportementale, la douleur d'une perte financière est deux fois plus intense que le plaisir d'un gain équivalent. Cela pousse à conserver de mauvais investissements en espérant 'se refaire'.</li>
+                    <li><strong>FOMO (Fear Of Missing Out) :</strong> La peur panique de rater un train en marche, poussant à acheter des actifs surévalués sans aucune analyse préalable.</li>
+                </ul>
+
+                <h3>3. L'importance de la discipline quotidienne</h3>
+                <p class="trans"
+                   data-fr="La construction d'un patrimoine pérenne repose sur une stratégie d'investissement systématique comme le DCA (Dollar Cost Averaging). Cela consiste à investir une somme fixe à intervalles réguliers (mensuels par exemple), peu importe l'état du marché. Cela élimine les émotions et lisse le coût d'acquisition moyen."
+                   data-en="Building lasting wealth relies on a systematic investment strategy like DCA (Dollar Cost Averaging). This involves investing a fixed sum of money at regular intervals, regardless of market conditions. This removes emotional bias and smoothens the average acquisition cost.">
+                   La construction d'un patrimoine pérenne repose sur une stratégie d'investissement systématique comme le DCA (Dollar Cost Averaging). Cela consiste à investir une somme fixe à intervalles réguliers (mensuels par exemple), peu importe l'état du marché. Cela élimine les émotions et lisse le coût d'acquisition moyen.
+                </p>
+
+                <!-- QCM MODULE 4 : 5 QUESTIONS -->
+                <div class="qcm-box">
+                    <h3 class="trans" data-fr="Examen de Validation : Module 4" data-en="Validation Exam: Module 4">Examen de Validation : Module 4</h3>
+                    
+                    <!-- Q1 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="1. Quel acronyme désigne la peur irrationnelle de rater une opportunité qui pousse à acheter au plus haut ?" data-en="1. Which acronym refers to the irrational fear of missing an opportunity that drives buying at peak levels?">1. Quel acronyme désigne la peur irrationnelle de rater une opportunité qui pousse à acheter au plus haut ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm4-q1')">FUD</button>
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm4-q1')">FOMO</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm4-q1')">DCA</button>
+                        </div>
+                        <p id="m4-q1" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q2 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="2. Qu'est-ce que l'aversion à la perte en psychologie financière ?" data-en="2. What is loss aversion in financial psychology?">2. Qu'est-ce que l'aversion à la perte en psychologie financière ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm4-q2')">La tendance psychologique à ressentir la douleur d'une perte deux fois plus fort que le plaisir d'un gain équivalent</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm4-q2')">Le fait de ne jamais faire d'erreurs d'investissement</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm4-q2')">La vente systématique de ses actions dès qu'un gain minime se présente</button>
+                        </div>
+                        <p id="m4-q2" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="3. En quoi consiste la stratégie d'investissement DCA (Dollar Cost Averaging) ?" data-en="3. What does the DCA (Dollar Cost Averaging) investment strategy consist of?">3. En quoi consiste la stratégie d'investissement DCA (Dollar Cost Averaging) ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm4-q3')">Essayer d'acheter exactement au prix le plus bas historique d'une action</button>
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm4-q3')">Investir une somme fixe à intervalles réguliers de manière automatisée, sans tenir compte des fluctuations de court terme</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm4-q3')">Investir tout son capital disponible d'un seul coup après une forte baisse</button>
+                        </div>
+                        <p id="m4-q3" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q4 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="4. Quel comportement caractérise le 'biais de récence' chez un investisseur ?" data-en="4. What behavior characterizes 'recency bias' in an investor?">4. Quel comportement caractérise le 'biais de récence' chez un investisseur ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm4-q4')">Croire que les mouvements récents et immédiats du marché vont continuer indéfiniment sans jamais se retourner</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm4-q4')">Diversifier son portefeuille sur plus de cinquante entreprises différentes</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm4-q4')">N'investir que dans des entreprises créées il y a moins de deux ans</button>
+                        </div>
+                        <p id="m4-q4" class="feedback-text"></p>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div class="question-block">
+                        <p class="question-text trans" data-fr="5. Quelle discipline mentale est fondamentale pour éviter la panique lors d'un krach boursier ?" data-en="5. Which mental discipline is essential to avoid panic during a market crash?">5. Quelle discipline mentale est fondamentale pour éviter la panique lors d'un krach boursier ?</p>
+                        <div class="options-list">
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm4-q5')">Vendre en urgence tous ses actifs avant que les cours ne tombent à zéro</button>
+                            <button class="option-btn" onclick="submitAnswer(this, true, 'm4-q5')">Avoir un plan d'investissement écrit à long terme et s'y tenir avec détachement émotionnel</button>
+                            <button class="option-btn" onclick="submitAnswer(this, false, 'm4-q5')">Regarder les cours du marché en temps réel toutes les dix minutes</button>
+                        </div>
+                        <p id="m4-q5" class="feedback-text"></p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Contact WhatsApp et Certification -->
+            <div class="whatsapp-section">
+                <h3 class="trans" data-fr="Obtenez votre Certification officielle !" data-en="Get your Official Certification!">Obtenez votre Certification officielle !</h3>
+                <p class="trans" data-fr="Une fois l'intégralité des 20 questions validée et vos JOMA Coins accumulés, contactez le formateur agréé KULEAMENU ANKOU JOSUÉ pour valider votre parcours académique et demander votre certificat d'études." data-en="Once all 20 questions are validated and your JOMA Coins are accumulated, contact certified instructor KULEAMENU ANKOU JOSUÉ to validate your academic progress and request your certificate of completion.">Une fois l'intégralité des 20 questions validée et vos JOMA Coins accumulés, contactez le formateur agréé KULEAMENU ANKOU JOSUÉ pour valider votre parcours académique et demander votre certificat d'études.</p>
+                <a href="https://wa.me/22891335852?text=Bonjour%20M.%20KULEAMENU%20ANKOU%20JOSU%C3%89%2C%20j'ai%20termin%C3%A9%20l'ensemble%20des%20cours%20acad%C3%A9miques%20approfondis%20et%20valid%C3%A9%20les%20examens%20sur%20votre%20site.%20Je%20souhaite%20soumettre%20mon%20profil%20pour%20recevoir%20ma%20certification." target="_blank" class="whatsapp-btn">
+                    💬 Demander ma Certification (+228 91 33 58 52)
+                </a>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="pub-zone-bottom">
+        <p>Espace Publicitaire Partenaire</p>
+        <small>Adsterra / Google AdSense Banner Zone</small>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 JOMA Impact. Tous droits réservés. Éduquer pour impacter.</p>
+    </footer>
+
+    <script>
+        let currentLang = 'fr';
+        let currentUser = null;
+        let isSignUpMode = true;
+
+        const uiText = {
+            fr: {
+                titleRegister: "Créer un compte étudiant",
+                titleLogin: "Se connecter à la plateforme",
+                btnRegister: "S'inscrire",
+                btnLogin: "Se connecter",
+                switchLogin: "Déjà un compte étudiant ? Se connecter",
+                switchRegister: "Pas encore inscrit ? Créer un compte",
+                labelEmail: "Adresse Email",
+                labelPass: "Mot de passe",
+                welcome: "Espace Étudiant de,",
+                logout: "Se déconnecter",
+                correct: "🎉 Correct ! +5 JOMA Coins ajoutés !",
+                incorrect: "❌ Incorrect. Relisez attentivement le cours et réessayez !"
+            },
+            en: {
+                titleRegister: "Create Student Account",
+                titleLogin: "Log in to Platform",
+                btnRegister: "Register",
+                btnLogin: "Log In",
+                switchLogin: "Already have an account? Log In",
+                switchRegister: "Not registered yet? Create account",
+                labelEmail: "Email Address",
+                labelPass: "Password",
+                welcome: "Student Area of,",
+                logout: "Log Out",
+                correct: "🎉 Correct! +5 JOMA Coins added!",
+                incorrect: "❌ Incorrect. Reread the course material carefully and try again!"
+            }
+        };
+
+        window.onload = function() {
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showApp();
+            }
+            updateLanguageUI();
+        };
+
+        function switchAuthMode() {
+            isSignUpMode = !isSignUpMode;
+            updateAuthForm();
+        }
+
+        function updateAuthForm() {
+            const t = uiText[currentLang];
+            document.getElementById('auth-title').innerText = isSignUpMode ? t.titleRegister : t.titleLogin;
+            document.getElementById('auth-action-btn').innerText = isSignUpMode ? t.btnRegister : t.btnLogin;
+            document.getElementById('auth-switch').innerText = isSignUpMode ? t.switchLogin : t.switchRegister;
+        }
+
+        function handleAuth() {
+            const email = document.getElementById('auth-email').value.trim();
+            const password = document.getElementById('auth-password').value.trim();
+
+            if (!email || !password) {
+                alert(currentLang === 'fr' ? "Veuillez remplir tous les champs !" : "Please fill in all fields!");
+                return;
+            }
+
+            if (isSignUpMode) {
+                const userObj = { email: email, coins: 0, answeredQuestions: [] };
+                localStorage.setItem(`user_${email}`, JSON.stringify(userObj));
+                currentUser = userObj;
+            } else {
+                const storedUser = localStorage.getItem(`user_${email}`);
+                if (!storedUser) {
+                    alert(currentLang === 'fr' ? "Ce compte n'existe pas." : "Account does not exist.");
+                    return;
+                }
+                currentUser = JSON.parse(storedUser);
+            }
+
+            localStorage.setItem('currentUser', JSON.stringify(currentUser));
+            showApp();
+        }
+
+        function showApp() {
+            document.getElementById('auth-screen').style.display = 'none';
+            document.getElementById('welcome-hero').style.display = 'none';
+            document.getElementById('app-dashboard').style.display = 'flex';
+            document.getElementById('app-content').style.display = 'block';
+            document.getElementById('logout-btn').style.display = 'inline-block';
+            
+            document.getElementById('user-display').innerText = currentUser.email;
+            document.getElementById('coin-count').innerText = currentUser.coins || 0;
+        }
+
+        function logout() {
+            localStorage.removeItem('currentUser');
+            currentUser = null;
+            document.getElementById('auth-screen').style.display = 'block';
+            document.getElementById('welcome-hero').style.display = 'block';
+            document.getElementById('app-dashboard').style.display = 'none';
+            document.getElementById('app-content').style.display = 'none';
+            document.getElementById('logout-btn').style.display = 'none';
+        }
+
+        function submitAnswer(button, isCorrect, feedbackId) {
+            const feedback = document.getElementById(feedbackId);
+            const buttons = button.parentElement.querySelectorAll('.option-btn');
+            buttons.forEach(btn => btn.style.pointerEvents = 'none');
+
+            if (isCorrect) {
+                button.style.backgroundColor = '#10B981';
+                button.style.color = 'white';
+                feedback.innerText = uiText[currentLang].correct;
+                feedback.style.color = '#059669';
+                feedback.style.display = 'block';
+
+                if (!currentUser.answeredQuestions.includes(feedbackId)) {
+                    currentUser.coins = (currentUser.coins || 0) + 5;
+                    currentUser.answeredQuestions.push(feedbackId);
+                    
+                    localStorage.setItem(`user_${currentUser.email}`, JSON.stringify(currentUser));
+                    localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                    
+                    document.getElementById('coin-count').innerText = currentUser.coins;
+                }
+            } else {
+                button.style.backgroundColor = '#EF4444';
+                button.style.color = 'white';
+                feedback.innerText = uiText[currentLang].incorrect;
+                feedback.style.color = '#DC2626';
+                feedback.style.display = 'block';
+                
+                setTimeout(() => {
+                    buttons.forEach(btn => btn.style.pointerEvents = 'auto');
+                }, 1500);
+            }
+        }
+
+        function switchCourse(courseId, button) {
+            const sections = document.querySelectorAll('.course-section');
+            sections.forEach(sec => sec.classList.remove('active'));
+
+            document.getElementById(courseId).classList.add('active');
+
+            const buttons = document.querySelectorAll('.menu-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+        }
+
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'en' : 'fr';
+            updateLanguageUI();
+        }
+
+        function updateLanguageUI() {
+            updateAuthForm();
+            const t = uiText[currentLang];
+            document.getElementById('label-email').innerText = t.labelEmail;
+            document.getElementById('label-pass').innerText = t.labelPass;
+            document.getElementById('welcome-msg').innerText = t.welcome;
+            document.getElementById('logout-btn').innerText = t.logout;
+
+            const transElements = document.querySelectorAll('.trans');
+            transElements.forEach(el => {
+                const text = el.getAttribute(`data-${currentLang}`);
+                if (text) {
+                    el.innerText = text;
+                }
+            });
+        }
+    </script>
+</body>
+</html>
